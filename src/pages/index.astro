@@ -440,6 +440,7 @@ nav ul a:hover { color: var(--paper); }
 .contact > div > p { font-size: 0.95rem; font-weight: 400; color: var(--slate); line-height: 1.8; margin-bottom: 0.5rem; }
 .c-email { margin-top: 1.75rem !important; font-family: var(--fb) !important; font-size: 0.95rem !important; font-weight: 400; color: var(--paper) !important; letter-spacing: 0; }
 .c-form { display: flex; flex-direction: column; gap: 1.1rem; }
+.recaptcha-field { align-self: flex-start; margin: 0; }
 .f-field { display: flex; flex-direction: column; gap: 0.45rem; }
 .f-field label { font-family: var(--fb); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); }
 .f-field input, .f-field textarea, .f-field select {
@@ -808,14 +809,14 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
       <p>Every engagement starts with a 30-minute call. Fill this out and we'll set it up within 24 hours. The call is where we confirm fit, answer your questions, and book the session. No payment until after we talk.</p>
       <p class="c-email">chase@straboinsight.com</p>
     </div>
-    <form class="c-form" name="contact" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+    <form class="c-form" name="contact" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
       <input type="hidden" name="form-name" value="contact">
       <p class="bot-field" aria-hidden="true">
         <label>Leave this field empty<input name="bot-field" tabindex="-1" autocomplete="off"></label>
       </p>
       <div class="f-field">
         <label for="name">Name</label>
-        <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name">
+        <input type="text" id="name" name="name" placeholder="Your name" required minlength="2" pattern=".*\\S.*" autocomplete="name">
       </div>
       <div class="f-field">
         <label for="company">Company</label>
@@ -844,8 +845,9 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
       </div>
       <div class="f-field">
         <label for="exposure">What's your biggest supply chain exposure right now?</label>
-        <textarea id="exposure" name="exposure" placeholder="Tell us what's on your radar..."></textarea>
+        <textarea id="exposure" name="exposure" placeholder="Tell us what's on your radar..." required minlength="2"></textarea>
       </div>
+      <div class="recaptcha-field" data-netlify-recaptcha="true"></div>
       <div>
         <button type="submit" class="btn-p">Request a Call</button>
         <p class="f-fine">We respond within 24 hours. If the session isn't the right fit, we'll say so on the call.</p>
@@ -904,6 +906,19 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
 </footer>
 
 <script>
+const contactForm = document.querySelector('form[name="contact"]');
+if (contactForm instanceof HTMLFormElement) {
+  contactForm.addEventListener('submit', (event) => {
+    const exposure = contactForm.querySelector('#exposure');
+    if (!(exposure instanceof HTMLTextAreaElement)) return;
+    exposure.value = exposure.value.trim();
+    if (!exposure.checkValidity()) {
+      exposure.reportValidity();
+      event.preventDefault();
+    }
+  });
+}
+
 // Scroll reveal
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
