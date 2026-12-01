@@ -6,11 +6,10 @@ interface Props {
   description: string;
   effectiveDate?: string | null;
   body: string;
-  eyebrow?: string | null;
   robots?: string;
 }
 
-const { title, description, effectiveDate = null, body, eyebrow = 'Legal', robots } = Astro.props;
+const { title, description, effectiveDate = null, body, robots } = Astro.props;
 const documentTitle = `${title} | Strabo Insight`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -50,9 +49,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         <Logo size={16} wordmarkSize="1.5rem" blockMargin="10px" />
       </a>
       <ul>
-        <li><a href="/#problem">The Problem</a></li>
         <li><a href="/#work">Work With Us</a></li>
-        <li><a href="/#how">Process</a></li>
         <li><a href="/#about">About</a></li>
         <li><a href="/#newsletter">Free Intelligence</a></li>
         <li><a href="/#contact" class="nav-cta">Book a Session</a></li>
@@ -61,7 +58,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
     <main id="main" class="legal">
       <header class="legal-header">
-        {eyebrow && <p class="lbl">{eyebrow}</p>}
         <h1>{title}</h1>
         {effectiveDate && <p class="dateline">{effectiveDate}</p>}
       </header>
@@ -75,13 +71,13 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       <div class="f-links">
         <a href="https://www.linkedin.com/company/strabo-insight" target="_blank" rel="noopener">LinkedIn</a>
         <a href="/#newsletter">The Strabo Signal</a>
-        <a href="/#work">Work With Us</a>
-        <a href="/#contact">Book a Session</a>
+        <a href="/#work">Work with us</a>
+        <a href="/#contact">Book a session</a>
         <a href="/terms" aria-current={path === '/terms' ? 'page' : undefined}>Terms</a>
         <a href="/privacy" aria-current={path === '/privacy' ? 'page' : undefined}>Privacy</a>
         <a href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Contact</a>
       </div>
-      <p class="f-copy">&copy; 2026 Strabo Insight &nbsp;&middot;&nbsp; chase@straboinsight.com</p>
+      <p class="f-copy">&copy; 2026 Strabo Insight. chase@straboinsight.com</p>
     </footer>
 
     <script>
@@ -113,7 +109,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     --slate: #7A8FA0;
     --paper: #F7F4EE;
     --bd: rgba(122, 143, 160, 0.14);
-    --fine-on-navy: rgba(122, 143, 160, 0.6);
+    --fine-on-navy: var(--slate);
     --fh: 'EB Garamond', Georgia, serif;
     --fb: 'DM Sans', system-ui, sans-serif;
     --fm: 'Space Mono', monospace;
@@ -218,7 +214,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(247, 244, 238, 0.5);
+    color: var(--slate);
     text-decoration: none;
     transition: color 0.2s;
     white-space: nowrap;
@@ -247,28 +243,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     width: min(52ch, 100%);
     margin: 0 auto;
     padding: 11rem 1.5rem 4.5rem;
-  }
-
-  .lbl {
-    font-family: var(--fm);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    opacity: 0.7;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 0 0 1rem;
-  }
-
-  .lbl::before {
-    content: '';
-    display: block;
-    width: 24px;
-    height: 0.5px;
-    background: var(--gold);
-    opacity: 0.4;
   }
 
   .legal-header h1 {
@@ -353,8 +327,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     top: 0.72em;
     width: 12px;
     height: 1px;
-    background: var(--gold);
-    opacity: 0.6;
+    background: currentColor;
+    opacity: 0.5;
   }
 
   .legal-body :global(hr) {
@@ -380,13 +354,11 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   }
 
   .legal-body :global(th) {
-    font-family: var(--fm);
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.14em;
+    font-family: var(--fb);
+    font-size: 0.8125rem;
+    font-weight: 600;
     line-height: 1.5;
-    text-transform: uppercase;
-    color: var(--gold);
+    color: var(--paper);
   }
 
   .legal-body :global(th:first-child),
@@ -420,24 +392,26 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   }
 
   .f-links a {
-    font-family: var(--fm);
-    font-size: 0.58rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-family: var(--fb);
+    font-size: 0.8125rem;
+    font-weight: 500;
     color: var(--fine-on-navy);
     text-decoration: none;
     transition: color 0.2s;
   }
 
-  .f-links a:hover,
-  .f-links a[aria-current='page'] {
+  .f-links a:hover {
     color: var(--gold);
+  }
+
+  .f-links a[aria-current='page'] {
+    color: var(--paper);
   }
 
   .f-copy {
     margin: 0;
     font-family: var(--fm);
-    font-size: 0.55rem;
+    font-size: 11px;
     color: var(--fine-on-navy);
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -477,7 +451,23 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     footer {
       flex-direction: column;
       align-items: flex-start;
-      padding: 2rem 1.5rem 4rem;
+      padding: 2rem 1.5rem;
+    }
+
+    .f-logo :global(.lockup) {
+      --icon: 16px !important;
+      --wordmark-size: 1.5rem !important;
+      --lockup-block: 10px !important;
+    }
+
+    .f-links {
+      gap: 0 1.75rem;
+    }
+
+    .f-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
     }
   }
 

@@ -100,7 +100,7 @@ import Logo from "../components/Logo.astro";
       "serviceType": "Supply chain risk consulting engagement",
       "provider": { "@id": "https://straboinsight.com/#organization" },
       "areaServed": "United States",
-      "description": "Four days of research on your supplier base delivered in one working session: an Exposure Summary flagging every supplier red, amber, or green, and a 30-Day Forward Scan of what is moving against them.",
+      "description": "Three days of research on your supplier base delivered in one working session: an Exposure Summary flagging every supplier red, amber, or green, and a 30-Day Forward Scan of what is moving against them.",
       "offers": {
         "@type": "Offer",
         "price": "1500",
@@ -116,7 +116,7 @@ import Logo from "../components/Logo.astro";
       "serviceType": "Ongoing supply chain geopolitical risk monitoring",
       "provider": { "@id": "https://straboinsight.com/#organization" },
       "areaServed": "United States",
-      "description": "Your mapped supplier base rescanned every month against current conditions, with a two-page scan, a monthly call, two business day interrupt coverage, and a quarterly re-score of your exposure map. Requires a completed Exposure Session.",
+      "description": "A new two-page scan every month with a call, weekly checks on your mapped suppliers, ports, and lanes, an alert within two business days when something breaks, and every supplier re-flagged each quarter. Requires a completed Exposure Session.",
       "offers": {
         "@type": "Offer",
         "price": "2500",
@@ -233,6 +233,7 @@ nav ul a { font-family: var(--fb); font-size: 0.7rem; font-weight: 500; letter-s
   border: 0.5px solid var(--bd-control); color: var(--muted-on-navy);
   padding: 0.95rem 2.25rem;
 }
+button.btn-p { border: 0; cursor: pointer; }
 .btn-p:active, .btn-s:active { transform: scale(0.97); }
 /* Text link: the second action beside a button */
 .text-link {
@@ -249,18 +250,9 @@ nav ul a { font-family: var(--fb); font-size: 0.7rem; font-weight: 500; letter-s
   .btn-s:hover { border-color: var(--slate); color: var(--text-on-navy); background: var(--slate-dim); }
   .btn-p:hover:active, .btn-s:hover:active { transform: scale(0.97); }
   .text-link:hover { color: var(--gold); }
+  .card > .text-link:hover { color: var(--text-on-paper); text-decoration-thickness: 2px; }
   .bento-src a:hover { color: var(--gold); }
 }
-
-/* ─── LABEL ─── */
-.lbl {
-  font-family: var(--fm); font-size: 11px; letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--gold);
-  display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem;
-}
-.lbl::before { content: ''; display: block; width: 24px; height: 0.5px; background: var(--gold-line); }
-.lbl-dark { color: var(--fine-on-paper); }
-.lbl-dark::before { background: var(--bdl); }
 
 /* ─── HERO ─── */
 .hero {
@@ -310,9 +302,7 @@ nav ul a { font-family: var(--fb); font-size: 0.7rem; font-weight: 500; letter-s
 #globeViz canvas {
   display: block;
 }
-.hero-lbl { font-family: var(--fm); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; }
 .hero h1 { font-family: var(--fh); font-size: clamp(3rem, 5.5vw, 6.5rem); font-weight: 500; line-height: 1.02; margin-bottom: 2rem; }
-.hero h1 em { font-style: italic; font-weight: 500; color: inherit; }
 .hero-sub { font-size: 1rem; font-weight: 400; color: var(--muted-on-navy); max-width: 460px; line-height: 1.8; margin-bottom: 2.75rem; }
 .hero-btns { display: flex; align-items: center; gap: 0.75rem 2rem; flex-wrap: wrap; }
 .hero-btns .btn-p { font-size: 1rem; letter-spacing: 0.06em; padding: 1.15rem 2.5rem; }
@@ -327,14 +317,13 @@ nav ul a { font-family: var(--fb); font-size: 0.7rem; font-weight: 500; letter-s
 /* ─── PROBLEM ─── */
 .prob-header { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6rem; align-items: end; margin-bottom: 6rem; }
 .prob-header h2 { font-family: var(--fh); font-size: clamp(2.5rem,4vw,4.75rem); font-weight: 500; line-height: 1.05; }
-.prob-header h2 em { font-style: italic; font-weight: 500; color: inherit; }
 .prob-body p { font-size: 0.97rem; font-weight: 400; color: var(--muted-on-navy); margin-bottom: 1.25rem; line-height: 1.85; }
 .prob-body p:last-child { margin: 0; }
 .prob-body strong { color: var(--text-on-navy); font-weight: 500; }
 .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 4rem; }
 .bento-n { font-family: var(--fh); font-size: 4.5rem; font-weight: 500; color: var(--text-on-navy); line-height: 1; margin-bottom: 0.75rem; font-variant-numeric: lining-nums tabular-nums; }
 .bento-l { font-size: 0.82rem; font-weight: 400; color: var(--muted-on-navy); line-height: 1.65; margin-bottom: 0.6rem; }
-.bento-src { font-family: var(--fm); font-size: 11px; color: var(--fine-on-navy); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.7; }
+.bento-src { font-family: var(--fb); font-size: 0.8rem; color: var(--fine-on-navy); line-height: 1.5; }
 .bento-src a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.5px; text-underline-offset: 0.3em; transition: color 0.2s; }
 
 /* ─── OFFERS ─── */
@@ -362,13 +351,14 @@ nav ul a { font-family: var(--fb); font-size: 0.7rem; font-weight: 500; letter-s
 .archive-link:hover { color: var(--gold); }
 .card { border: 0.5px solid var(--bdl); border-radius: 2px; padding: 2.25rem; background: var(--paper-warm); transition: box-shadow 0.3s; display: flex; flex-direction: column; }
 .card > .btn-p { align-self: flex-start; margin-top: auto; }
+.card > .text-link { align-self: flex-start; margin-top: auto; color: var(--text-on-paper); }
 .card-prereq { font-family: var(--fm); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fine-on-paper); margin-bottom: 2rem; }
 .card-fine { font-family: var(--fm); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fine-on-paper); margin-top: 1rem; line-height: 1.6; }
 .card.feat .card-fine { color: var(--fine-on-navy); }
 .card:hover { box-shadow: 0 12px 40px rgba(9,30,56,0.08); }
 .card.feat { background: var(--navy); border-color: var(--bd); color: var(--text-on-navy); }
-.card-tag { font-family: var(--fm); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fine-on-paper); display: block; margin-bottom: 1.75rem; }
-.card.feat .card-tag { color: var(--gold); }
+.card-tag { font-family: var(--fb); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; color: var(--fine-on-paper); display: block; margin-bottom: 1.25rem; }
+.card.feat .card-tag { color: var(--muted-on-navy); }
 .card h3 { font-family: var(--fh); font-size: 1.75rem; font-weight: 500; margin-bottom: 0.75rem; line-height: 1.15; }
 .card-price { font-family: var(--fh); font-size: 2.75rem; font-weight: 500; color: var(--text-on-paper); margin-bottom: 0.25rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
 .card-price-solo { margin-bottom: 1.75rem; }
@@ -377,21 +367,21 @@ nav ul a { font-family: var(--fb); font-size: 0.7rem; font-weight: 500; letter-s
 .card-cta-price + .btn-p { margin-top: 0; }
 .card-price span { font-family: var(--fb); font-size: 0.78rem; font-weight: 400; color: var(--muted-on-paper); }
 .card.feat .card-price { color: var(--gold); }
-.card-delivery { font-family: var(--fm); font-size: 11px; color: var(--fine-on-paper); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; }
-.card.feat .card-delivery { font-family: var(--fb); font-size: 0.85rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted-on-navy); }
+.card-delivery { font-family: var(--fb); font-size: 0.85rem; font-weight: 400; color: var(--muted-on-navy); margin-bottom: 1.5rem; }
 .card-desc { font-size: 0.92rem; font-weight: 400; line-height: 1.75; margin-bottom: 2rem; color: var(--muted-on-paper); }
 .card.feat .card-desc { color: var(--muted-on-navy); }
-.card-listhead { font-family: var(--fm); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fine-on-paper); margin-bottom: -0.75rem; }
-.card.feat .card-listhead { color: var(--gold); }
+.card-listhead { font-family: var(--fb); font-size: 0.875rem; font-weight: 600; color: var(--text-on-paper); margin-bottom: 0.5rem; }
+.card.feat .card-listhead { color: var(--text-on-navy); }
 .card ul { list-style: none; margin-bottom: 2rem; border-top: 0.5px solid var(--bdl); padding-top: 1.5rem; }
 .card.feat ul { border-top-color: var(--bd); }
+.card-listhead + ul { border-top: 0; padding-top: 0; }
 .card ul li { font-size: 0.875rem; color: var(--muted-on-paper); padding: 0.55rem 0; display: flex; gap: 0.875rem; align-items: flex-start; line-height: 1.55; }
 .card.feat ul li { color: var(--muted-on-navy); }
-.card ul li::before { content: ''; display: block; width: 12px; height: 1px; background: var(--gold); flex-shrink: 0; margin-top: 0.65em; }
+.card ul li::before { content: ''; display: block; width: 12px; height: 1px; background: currentColor; opacity: 0.5; flex-shrink: 0; margin-top: 0.65em; }
 .founding { margin-bottom: 2rem; }
-.founding-tag { font-family: var(--fm); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem; display: block; }
+.founding-tag { font-family: var(--fb); font-size: 0.875rem; font-weight: 600; color: var(--text-on-navy); margin-bottom: 0.35rem; display: block; }
 .founding p { font-size: 0.875rem; font-weight: 400; color: var(--muted-on-navy); line-height: 1.65; }
-.founding-light .founding-tag { color: var(--fine-on-paper); }
+.founding-light .founding-tag { color: var(--text-on-paper); }
 .founding-light p { color: var(--muted-on-paper); }
 
 /* ─── HOW IT WORKS ─── */
@@ -399,15 +389,14 @@ nav ul a { font-family: var(--fb); font-size: 0.7rem; font-weight: 500; letter-s
 .how-head h2 { font-family: var(--fh); font-size: clamp(2.25rem,3.5vw,3.75rem); font-weight: 500; line-height: 1.05; margin-bottom: 1rem; }
 .how-head p { font-size: 0.95rem; font-weight: 400; color: var(--muted-on-navy); line-height: 1.75; }
 .how { display: grid; grid-template-columns: repeat(5,1fr); gap: 2.5rem; }
-.step-t { font-family: var(--fm); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.875rem; }
+.step-t { font-family: var(--fh); font-size: 1.35rem; font-weight: 500; line-height: 1.2; color: var(--text-on-navy); margin-bottom: 0.6rem; }
 .step-b { font-size: 0.875rem; font-weight: 400; color: var(--muted-on-navy); line-height: 1.7; }
 
 /* ─── ABOUT ─── */
 .about { display: grid; grid-template-columns: 280px 1fr; gap: 8rem; align-items: start; }
 .about-l { position: sticky; top: 8rem; }
 .about-l h2 { font-family: var(--fh); font-size: 3.25rem; font-weight: 500; line-height: 1; margin-bottom: 0.35rem; }
-.about-l h2 em { font-style: italic; font-weight: 500; color: inherit; }
-.about-t { font-family: var(--fm); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 2.25rem; }
+.about-t { font-family: var(--fb); font-size: 0.9rem; font-weight: 400; color: var(--muted-on-navy); margin-bottom: 2.25rem; }
 .about-links { display: flex; flex-direction: column; gap: 0.7rem; }
 .about-links a { font-family: var(--fb); font-size: 0.78rem; font-weight: 500; color: var(--muted-on-navy); text-decoration: none; display: flex; align-items: center; gap: 0.6rem; transition: color 0.2s; letter-spacing: 0.02em; }
 .about-links a:hover { color: var(--gold); }
@@ -417,13 +406,12 @@ nav ul a { font-family: var(--fb); font-size: 0.7rem; font-weight: 500; letter-s
 .about-r p strong { color: var(--text-on-navy); font-weight: 500; }
 .about-r p:last-child { margin: 0; }
 .about-r .pull { font-family: var(--fb); font-size: 1.02rem; font-style: normal; font-weight: 400; color: var(--muted-on-navy); line-height: 1.85; margin-bottom: 1.75rem; }
-.sig { font-family: var(--fm); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-on-navy) !important; margin-top: 2rem !important; }
+.sig { font-family: var(--fb); font-size: 0.9rem; font-weight: 500; color: var(--muted-on-navy) !important; margin-top: 2rem !important; }
 
 /* ─── NEWSLETTER ─── */
 .nl { padding: 8rem 3rem; background: var(--navy-deep); border-bottom: 0.5px solid var(--bd); }
 .nl-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
 .nl-inner h2 { font-family: var(--fh); font-size: clamp(2rem,2.75vw,3rem); font-weight: 500; line-height: 1.1; margin-bottom: 1.25rem; }
-.nl-inner h2 em { font-style: italic; font-weight: 500; color: inherit; }
 .nl-inner p { font-size: 0.95rem; font-weight: 400; color: var(--muted-on-navy); line-height: 1.8; }
 .nl-form { margin-bottom: 0.85rem; }
 .nl-inner .archive-link { display: inline-block; margin-bottom: 1rem; }
@@ -460,15 +448,13 @@ nav ul a { font-family: var(--fb); font-size: 0.7rem; font-weight: 500; letter-s
 /* ─── CLOSING CTA ─── */
 /* ─── CLOSING CTA ─── */
 .closing { padding: 9rem 3rem 8rem; border-bottom: 0.5px solid var(--bd); background: var(--navy-deep); position: relative; overflow: hidden; }
-.closing::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(196,154,74,0.04), transparent); pointer-events: none; }
 .closing-inner { max-width: 720px; margin: 0 auto; text-align: center; }
 .closing h2 { font-family: var(--fh); font-size: clamp(3rem,5vw,5.5rem); font-weight: 500; line-height: 1.02; margin-bottom: 1.25rem; }
-.closing h2 em { font-style: italic; font-weight: 500; color: inherit; }
 .closing p { font-size: 0.97rem; font-weight: 400; color: var(--muted-on-navy); margin-bottom: 5rem; }
 .closing-offers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; text-align: left; align-items: stretch; }
 .closing-card { display: flex; flex-direction: column; gap: 1rem; background: var(--navy); border: 0.5px solid var(--bd); border-radius: 2px; padding: 2.5rem; }
 .closing-card h3 { font-family: var(--fh); font-size: 1.65rem; font-weight: 500; line-height: 1.2; color: var(--text-on-navy); margin-bottom: -0.5rem; }
-.closing-card .price { font-family: var(--fh); font-size: 2.25rem; font-weight: 500; color: var(--gold); line-height: 1; margin-bottom: -0.5rem; font-variant-numeric: lining-nums tabular-nums; }
+.closing-card .price { font-family: var(--fh); font-size: 2.25rem; font-weight: 500; color: var(--text-on-navy); line-height: 1; margin-bottom: -0.5rem; font-variant-numeric: lining-nums tabular-nums; }
 .closing-card .price span { font-family: var(--fb); font-size: 0.75rem; color: var(--muted-on-navy); }
 .closing-card .closing-line { font-family: var(--fb); font-size: 0.85rem; font-weight: 400; color: var(--muted-on-navy); line-height: 1.75; margin: 0; min-height: 4.4em; }
 .closing-card .closing-cta { margin-top: auto; display: flex; flex-direction: column; gap: 0.75rem; padding-top: 1rem; }
@@ -481,7 +467,6 @@ nav ul a { font-family: var(--fb); font-size: 0.7rem; font-weight: 500; letter-s
 .closing-card.feat .closing-fine { color: var(--fine-on-paper); }
 
 /* ─── DIVIDER ─── */
-.rule { font-family: var(--fm); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--fine-on-navy); text-align: center; padding: 1.5rem; background: var(--navy-deep); border-top: 0.5px solid var(--navy-mid); border-bottom: 0.5px solid var(--navy-mid); }
 
 /* ─── FOOTER ─── */
 footer {
@@ -492,7 +477,7 @@ footer {
 }
 .f-logo { display: inline-flex; align-items: center; max-width: 100%; min-width: 0; text-decoration: none; }
 .f-links { display: flex; flex-wrap: wrap; gap: 0.85rem 1.75rem; }
-.f-links a { font-family: var(--fm); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fine-on-navy); text-decoration: none; transition: color 0.2s; }
+.f-links a { font-family: var(--fb); font-size: 0.8125rem; font-weight: 500; color: var(--fine-on-navy); text-decoration: none; transition: color 0.2s; }
 .f-links a:hover { color: var(--gold); }
 nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .f-copy { font-family: var(--fm); font-size: 11px; color: var(--fine-on-navy); letter-spacing: 0.12em; text-transform: uppercase; }
@@ -553,7 +538,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
   nav ul { display: flex; gap: 0; margin: 0; padding: 0; }
   nav ul li:not(:has(> .nav-cta)) { display: none; }
   .signal-actions { align-items: stretch; }
-  .signal-actions .archive-link { text-align: center; }
+  .signal-actions .archive-link { justify-content: center; }
   .hero { min-height: auto; }
   .hero-globe { display: none; }
   .hero, .sec, .sec-l, .nl, .contact-sec, .closing { padding: 5rem 1.5rem; }
@@ -561,7 +546,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
   .bento, .how { grid-template-columns: 1fr; }
   .offers, .closing-offers { grid-template-columns: 1fr; }
   .signal-band { flex-direction: column; align-items: stretch; }
-  .signal-band .btn-p { width: 100%; text-align: center; }
+  .signal-band .btn-s { width: 100%; text-align: center; }
   .card { padding: 2.25rem 1.5rem; }
   .offer-head { grid-template-columns: 1fr; gap: 2rem; }
   .offer-head p { text-align: left; max-width: 100%; }
@@ -569,7 +554,10 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
   .contact { grid-template-columns: 1fr; gap: 3rem; }
   .nl-inner { grid-template-columns: 1fr; gap: 3rem; }
   footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
-  .f-links { flex-wrap: wrap; }
+  .f-logo :global(.lockup) { --icon: 16px !important; --wordmark-size: 1.5rem !important; --lockup-block: 10px !important; }
+  .f-links { flex-wrap: wrap; gap: 0 1.75rem; }
+  .f-links a, .about-links a, .archive-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .about-links { gap: 0; }
 }
 @media (max-width: 560px) {
   .nav-logo { container: site-bar / inline-size; width: 4rem; flex: none; }
@@ -587,9 +575,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
     <Logo size={16} wordmarkSize="1.5rem" blockMargin="10px" />
   </a>
   <ul>
-    <li><a href="#problem">The Problem</a></li>
     <li><a href="#work">Work With Us</a></li>
-    <li><a href="#how">Process</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#newsletter">Free Intelligence</a></li>
     <li><a href="#contact" class="nav-cta">Book a Session</a></li>
@@ -600,8 +586,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-content">
-    <p class="hero-lbl">Geopolitical Intelligence &nbsp;&middot;&nbsp; Supply Chain Operations</p>
-    <h1>Your supply chain has <em>blind spots.</em> We find them.</h1>
+    <h1>Your supply chain has blind spots. We find them.</h1>
     <p class="hero-sub">Tariffs shift. Ports close. Policies change overnight. Most operations leaders find out too late. Strabo Insight puts the intelligence in front of you first.</p>
     <div class="hero-btns">
       <a href="#contact" class="btn-p">Book an Exposure Session</a>
@@ -615,9 +600,8 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
 
 <!-- PROBLEM -->
 <section class="sec" id="problem">
-  <div class="lbl">The Problem</div>
   <div class="prob-header">
-    <h2>Geopolitics doesn't wait for your <em>Q4 review.</em></h2>
+    <h2>Geopolitics doesn't wait for your Q4 review.</h2>
     <div class="prob-body">
       <p>A tariff announcement drops on a Tuesday. By Friday, manufacturers sourcing from China are repricing every open PO, and their procurement teams are scrambling. It wasn't unpredictable. <strong>You just didn't have the right intelligence.</strong></p>
       <p>Geopolitical analysis has always lived inside enterprise risk platforms, government briefings, and five-figure consulting retainers. Operations leaders at small to mid-size US manufacturers have been priced out of the room. They absorb the cost. Then they explain it in the next board meeting.</p>
@@ -628,24 +612,23 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
     <div class="bento-item">
       <div class="bento-n">90%</div>
       <div class="bento-l">of tariff costs land on US importers. Foreign exporters absorb almost none of it.</div>
-      <div class="bento-src"><a href="https://www.nber.org/papers/w35064" target="_blank" rel="noopener noreferrer">Fajgelbaum and Khandelwal &nbsp;&middot;&nbsp; Tariffs in 2025 &nbsp;&middot;&nbsp; Brookings Papers on Economic Activity &nbsp;&middot;&nbsp; 2026</a></div>
+      <div class="bento-src"><a href="https://www.nber.org/papers/w35064" target="_blank" rel="noopener noreferrer">Fajgelbaum and Khandelwal, Tariffs in 2025, Brookings Papers on Economic Activity, 2026</a></div>
     </div>
     <div class="bento-item">
       <div class="bento-n">33%</div>
       <div class="bento-l">rise in supply chain disruption alerts in 2025 across 200,000 suppliers. Geopolitical alerts alone rose 167%.</div>
-      <div class="bento-src"><a href="https://www.achilles.com/industry-insights/achilles-analysis-finds-global-supply-chain-disruption-accelerates-in-2025/" target="_blank" rel="noopener noreferrer">Achilles &nbsp;&middot;&nbsp; Global Supply Chain Disruption Analysis &nbsp;&middot;&nbsp; 2026</a></div>
+      <div class="bento-src"><a href="https://www.achilles.com/industry-insights/achilles-analysis-finds-global-supply-chain-disruption-accelerates-in-2025/" target="_blank" rel="noopener noreferrer">Achilles, Global Supply Chain Disruption Analysis, 2026</a></div>
     </div>
     <div class="bento-item">
       <div class="bento-n">85%</div>
       <div class="bento-l">of supply chain risk incidents originate at tier 2 and below. Where visibility is thinnest.</div>
-      <div class="bento-src"><a href="https://sphera.com/company/news/amid-rising-global-supply-chain-risks-sphera-study-highlights-urgent-need-for-enhanced-n-tier-supply-chain-transparency/" target="_blank" rel="noopener noreferrer">Sphera &nbsp;&middot;&nbsp; N-Tier Transparency study &nbsp;&middot;&nbsp; 2025</a></div>
+      <div class="bento-src"><a href="https://sphera.com/company/news/amid-rising-global-supply-chain-risks-sphera-study-highlights-urgent-need-for-enhanced-n-tier-supply-chain-transparency/" target="_blank" rel="noopener noreferrer">Sphera, N-Tier Transparency study, 2025</a></div>
     </div>
   </div>
 </section>
 
 <!-- OFFERS -->
 <section class="sec-l" id="work">
-  <div class="lbl lbl-dark">Work With Us</div>
   <div class="offer-head">
     <h2>Intelligence that pays for itself.</h2>
     <p>Strabo is the risk team for companies that don't have one. Start with the session. Continue with monitoring.</p>
@@ -654,9 +637,9 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
 
     <!-- Exposure Session -->
     <div class="card feat">
-      <span class="card-tag">Start here &middot; One engagement per week</span>
+      <span class="card-tag">Start here: one engagement per week</span>
       <h3>Geopolitical Exposure Session</h3>
-      <p class="card-desc">Four days of research on your supply chain, delivered in one working session. You send your supplier base: countries, ports, lead times, dependencies. We map where your geopolitical exposure actually sits, go deep on the suppliers carrying the most risk (typically five to seven), and identify what is moving against them right now.</p>
+      <p class="card-desc">Three days of research on your supply chain, delivered in one working session. You send your supplier base: countries, ports, lead times, dependencies. We map where your geopolitical exposure actually sits, go deep on the suppliers carrying the most risk (typically five to seven), and identify what is moving against them right now.</p>
       <p class="card-listhead">You leave with:</p>
       <ul>
         <li>Exposure Summary: every supplier you gave us, flagged red, amber, or green, with the single point of failure named</li>
@@ -664,12 +647,12 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
         <li>Two pages. Dated. Written to survive being forwarded to someone who was not on the call.</li>
       </ul>
       <div class="founding">
-        <span class="founding-tag">The Week</span>
+        <span class="founding-tag">The week</span>
         <p>Monday intake call. Tuesday through Thursday research. Friday delivery session.</p>
       </div>
       <div class="card-cta-price">
         <div class="card-price">$1,500</div>
-        <div class="card-delivery">Paid at booking. Payment after the call, not before.</div>
+        <div class="card-delivery">Paid in full to reserve your week. Payment after the 30-minute call, not before.</div>
       </div>
       <a href="#contact" class="btn-p">Book a Session</a>
       <p class="card-fine">Starts with a 30-minute call.</p>
@@ -680,12 +663,13 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
       <span class="card-tag">After the session</span>
       <h3>Monthly Monitoring</h3>
       <div class="card-price card-price-solo">$2,500 <span>/ month</span></div>
-      <p class="card-desc">Your mapped supplier base, rescanned every month against current conditions. What moved, what did not, what is now in motion, and what it means for the orders you place next. If something breaks against your exposure between cycles, you hear from us within two business days.</p>
+      <p class="card-desc">The Forward Scan from your session covers 30 days. Monitoring is every scan after that: what moved, what did not, what is now in motion, and what it means for the orders you place next.</p>
       <ul>
-        <li>Monthly two-page scan and a 45 to 60 minute call</li>
-        <li>At least one exposure node sized against your own spend, lead times, and safety stock each cycle</li>
-        <li>Two business day interrupt coverage</li>
-        <li>Quarterly full re-score of your exposure map</li>
+        <li>A new two-page scan every month, with a 45 to 60 minute call</li>
+        <li>Weekly checks on your mapped suppliers, ports, and lanes between scans</li>
+        <li>An alert within two business days when something breaks against your exposure</li>
+        <li>At least one exposure sized each month against your own spend, lead times, and safety stock</li>
+        <li>Every supplier re-flagged in full each quarter</li>
         <li>Decision log, maintained by Strabo, shared with you</li>
       </ul>
       <div class="founding founding-light">
@@ -693,7 +677,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
         <p>90-day initial term, then month to month. 30 days notice.</p>
       </div>
       <p class="card-prereq">Requires a completed Exposure Session</p>
-      <a href="#contact" class="btn-p">Ask About Monitoring</a>
+      <a href="#contact" class="text-link">Ask about monitoring</a>
     </div>
 
   </div>
@@ -704,7 +688,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
       <p>The Strabo Signal. Every Friday, the week's geopolitical developments that matter for US importers, and what to watch next. No cost, no pitch.</p>
     </div>
     <div class="signal-actions">
-      <a href="https://chases-newsletter-60ac53.beehiiv.com/subscribe" class="btn-p" target="_blank" rel="noopener noreferrer">Subscribe free</a>
+      <a href="https://chases-newsletter-60ac53.beehiiv.com/subscribe" class="btn-s" target="_blank" rel="noopener noreferrer">Subscribe free</a>
       <a href="https://chases-newsletter-60ac53.beehiiv.com" class="archive-link" target="_blank" rel="noopener noreferrer">Read past issues</a>
     </div>
   </div>
@@ -712,30 +696,29 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
 
 <!-- HOW IT WORKS -->
 <section class="sec" id="how">
-  <div class="lbl">Our Process</div>
   <div class="how-head">
     <h2>How Strabo Insight works.</h2>
     <p>Five stages. Continuous monitoring to a decision-ready output. Every element filtered through one question: does this change what you do on Monday?</p>
   </div>
   <div class="how">
     <div class="step">
-      <div class="step-t">We Monitor</div>
+      <div class="step-t">We monitor</div>
       <p class="step-b">Continuous monitoring across Asia, Latin America, and key trade corridors. We track geopolitical developments, policy shifts, and supplier network signals that have a direct bearing on US manufacturing and distribution operations.</p>
     </div>
     <div class="step">
-      <div class="step-t">We Filter</div>
+      <div class="step-t">We filter</div>
       <p class="step-b">Most events don't affect operations. We cut everything that doesn't have a direct implication for procurement, logistics, or sourcing. What remains is a signal. What gets cut is noise.</p>
     </div>
     <div class="step">
-      <div class="step-t">We Translate</div>
+      <div class="step-t">We translate</div>
       <p class="step-b">Every signal gets translated into an operational implication written for the person making procurement decisions, not the person writing a thesis. If we can't state the operational implication, it doesn't get written.</p>
     </div>
     <div class="step">
-      <div class="step-t">We Deliver</div>
+      <div class="step-t">We deliver</div>
       <p class="step-b">The intelligence reaches you as a one-week working session or as ongoing monthly monitoring. The format depends on where your exposure is. The standard doesn't change.</p>
     </div>
     <div class="step">
-      <div class="step-t">You Decide</div>
+      <div class="step-t">You decide</div>
       <p class="step-b">You get the intelligence. You make the call with better information than your competitors, before the market has priced in the disruption.</p>
     </div>
   </div>
@@ -743,7 +726,6 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
 
 <!-- ABOUT -->
 <section class="sec" id="about">
-  <div class="lbl">Who's Behind This</div>
   <div class="about">
     <div class="about-l">
       <h2>Chase.</h2>
@@ -751,7 +733,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
       <div class="about-links">
         <a href="https://www.linkedin.com/company/strabo-insight" target="_blank" rel="noopener">LinkedIn</a>
         <a href="#newsletter">The Strabo Signal</a>
-        <a href="#contact">Get in Touch</a>
+        <a href="#contact">Get in touch</a>
       </div>
     </div>
     <div class="about-r">
@@ -767,8 +749,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
 <section class="nl" id="newsletter">
   <div class="nl-inner">
     <div>
-      <div class="lbl">Free Intelligence</div>
-      <h2>This week in geopolitical risk. Delivered <em>Friday morning.</em></h2>
+      <h2>This week in geopolitical risk. Delivered Friday morning.</h2>
       <p>Every Friday, The Strabo Signal recaps the week's most relevant geopolitical developments for US supply chain operators. What moved. What it means. What to watch next week. Free, every week.</p>
     </div>
     <div>
@@ -776,14 +757,13 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
         <a href="https://chases-newsletter-60ac53.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe Free</a>
       </div>
       <a href="https://chases-newsletter-60ac53.beehiiv.com" class="archive-link" target="_blank" rel="noopener noreferrer">Read past issues</a>
-      <p class="nl-fine">The Strabo Signal &nbsp;&middot;&nbsp; Every Friday &nbsp;&middot;&nbsp; 8am MT</p>
+      <p class="nl-fine">The Strabo Signal. Every Friday, 8am MT.</p>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section class="contact-sec" id="contact">
-  <div class="lbl">Book a Session</div>
   <div class="contact">
     <div>
       <h2>Tell us about your supply chain.</h2>
@@ -840,17 +820,16 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
 <!-- CLOSING CTA -->
 <section class="closing">
   <div class="closing-inner">
-    <div class="lbl" style="justify-content:center;">Ready to Start</div>
-    <h2>Stop reacting. <em>Start anticipating.</em></h2>
+    <h2>Stop reacting. Start anticipating.</h2>
     <p>Choose where to start.</p>
     <div class="closing-offers">
       <div class="closing-card feat">
         <h3>Geopolitical Exposure Session</h3>
         <div class="price">$1,500</div>
-        <p class="closing-line">Four days of research. Two pages you can act on. Starts with a 30-minute call.</p>
+        <p class="closing-line">Three days of research. Two pages you can act on. Starts with a 30-minute call.</p>
         <div class="closing-cta">
           <a href="#contact" class="btn-p">Book a Session</a>
-          <p class="closing-fine">Payment after the call, not before.</p>
+          <p class="closing-fine">Payment after the 30-minute call, not before.</p>
         </div>
       </div>
       <div class="closing-card">
@@ -866,7 +845,6 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
   </div>
 </section>
 
-<div class="rule">straboinsight.com &nbsp;&middot;&nbsp; geopolitical intelligence for supply chain operators &nbsp;&middot;&nbsp; 2026</div>
 </main>
 
 <!-- FOOTER -->
@@ -877,13 +855,13 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
   <div class="f-links">
     <a href="https://www.linkedin.com/company/strabo-insight" target="_blank" rel="noopener">LinkedIn</a>
     <a href="#newsletter">The Strabo Signal</a>
-    <a href="#work">Work With Us</a>
-    <a href="#contact">Book a Session</a>
+    <a href="#work">Work with us</a>
+    <a href="#contact">Book a session</a>
     <a href="/terms">Terms</a>
     <a href="/privacy">Privacy</a>
     <a href="/contact">Contact</a>
   </div>
-  <p class="f-copy">&copy; 2026 Strabo Insight &nbsp;&middot;&nbsp; chase@straboinsight.com</p>
+  <p class="f-copy">&copy; 2026 Strabo Insight. chase@straboinsight.com</p>
 </footer>
 
 <script>
