@@ -2,8 +2,8 @@
 
 **Strabo Insight**
 
-Effective date: October 28, 2026
-Last updated: October 28, 2026
+Effective date: December 1, 2026
+Last updated: December 1, 2026
 
 This policy explains what personal information STRABO INSIGHT LLC ("Strabo Insight," "we," "us") collects, why we collect it, who we share it with, and what control you have over it.
 
@@ -15,13 +15,17 @@ We are a small business. We collect very little, and we don't sell any of it.
 
 **When you subscribe to the Strabo Signal**, we collect your email address through Beehiiv.
 
-**When you use the contact form** on straboinsight.com, we collect your name, company, role, email, sourcing region, and message through Netlify.
+**When you use the contact form** on straboinsight.com, we collect your name, company, role, email, what you are interested in, sourcing region, and message through Netlify.
+
+The contact form uses Google reCAPTCHA to block automated submissions. reCAPTCHA sets a cookie and collects device and browser information from visitors to the page that holds the form.
 
 **When you contact us** by email, we collect your email address and whatever you choose to tell us.
 
 Payments for consulting engagements are invoiced separately. We do not store card numbers on this site.
 
-**When you visit straboinsight.com**, our hosting provider processes standard server request data, including IP address, browser type, and pages requested. We do not run analytics on straboinsight.com. There is no Google Analytics, no tracking pixel, and no third party advertising or behavioural tracking of any kind. We cannot tell you which pages you visited.
+**When you visit straboinsight.com**, our hosting provider processes standard server request data, including IP address, browser type, and pages requested. We do not run analytics on straboinsight.com. There is no Google Analytics, no tracking pixel, and no third party advertising or behavioural tracking of any kind. The one exception is the spam check on the contact form, described above. We cannot tell you which pages you visited.
+
+Our pages load fonts from Google Fonts, and the homepage globe loads code from jsDelivr and data from GitHub. Those providers receive your IP address when a page loads.
 
 We do not knowingly collect information from anyone under 18.
 
@@ -42,6 +46,7 @@ We share personal information only with service providers who need it to help us
 | Provider | What they handle |
 |---|---|
 | Beehiiv | Collecting Strabo Signal email addresses and delivering the newsletter |
+| Google reCAPTCHA | Blocking automated contact form submissions |
 | Google Workspace | Hosting our email and delivering correspondence to you |
 | Netlify | Hosting straboinsight.com and any form submissions |
 | Wave | Bookkeeping records and consulting invoices |
