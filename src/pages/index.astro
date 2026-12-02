@@ -426,6 +426,7 @@ button.btn-p { border: 0; cursor: pointer; }
 .contact h2 { font-family: var(--fh); font-size: clamp(2.5rem,3.75vw,4.25rem); font-weight: 500; line-height: 1.02; margin-bottom: 1.25rem; }
 .contact > div > p { font-size: 0.95rem; font-weight: 400; color: var(--muted-on-navy); line-height: 1.8; margin-bottom: 0.5rem; }
 .c-email { margin-top: 1.75rem !important; font-family: var(--fb) !important; font-size: 0.95rem !important; font-weight: 400; color: var(--text-on-navy) !important; letter-spacing: 0; }
+.c-email a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 .c-form { display: flex; flex-direction: column; gap: 1.1rem; }
 .recaptcha-field { align-self: flex-start; margin: 0; }
 .f-field { display: flex; flex-direction: column; gap: 0.45rem; }
@@ -535,6 +536,9 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
 }
 @media (max-width: 768px) {
   nav { padding: 1rem 1.5rem; }
+  nav.scrolled { padding: 0.75rem 1.5rem; }
+  .nav-cta { position: relative; }
+  .nav-cta::after { content: ""; position: absolute; inset: -7px 0; }
   nav ul { display: flex; gap: 0; margin: 0; padding: 0; }
   nav ul li:not(:has(> .nav-cta)) { display: none; }
   .signal-actions { align-items: stretch; }
@@ -611,7 +615,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
   <div class="bento">
     <div class="bento-item">
       <div class="bento-n">90%</div>
-      <div class="bento-l">of tariff costs land on US importers. Foreign exporters absorb almost none of it.</div>
+      <div class="bento-l">of tariff costs land on US importers. Foreign exporters absorb the other tenth.</div>
       <div class="bento-src"><a href="https://www.nber.org/papers/w35064" target="_blank" rel="noopener noreferrer">Fajgelbaum and Khandelwal, Tariffs in 2025, Brookings Papers on Economic Activity, 2026</a></div>
     </div>
     <div class="bento-item">
@@ -688,8 +692,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
       <p>The Strabo Signal. Every Friday, the week's geopolitical developments that matter for US importers, and what to watch next. No cost, no pitch.</p>
     </div>
     <div class="signal-actions">
-      <a href="https://chases-newsletter-60ac53.beehiiv.com/subscribe" class="btn-s" target="_blank" rel="noopener noreferrer">Subscribe free</a>
-      <a href="https://chases-newsletter-60ac53.beehiiv.com" class="archive-link" target="_blank" rel="noopener noreferrer">Read past issues</a>
+      <a href="https://strabosignal.beehiiv.com/subscribe" class="btn-s" target="_blank" rel="noopener noreferrer">Subscribe free</a>
     </div>
   </div>
 </section>
@@ -754,9 +757,8 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
     </div>
     <div>
       <div class="nl-form">
-        <a href="https://chases-newsletter-60ac53.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe Free</a>
+        <a href="https://strabosignal.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe Free</a>
       </div>
-      <a href="https://chases-newsletter-60ac53.beehiiv.com" class="archive-link" target="_blank" rel="noopener noreferrer">Read past issues</a>
       <p class="nl-fine">The Strabo Signal. Every Friday, 8am MT.</p>
     </div>
   </div>
@@ -767,8 +769,8 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
   <div class="contact">
     <div>
       <h2>Tell us about your supply chain.</h2>
-      <p>Every engagement starts with a 30-minute call. Fill this out and we'll set it up within 24 hours. The call is where we confirm fit, answer your questions, and book the session. No payment until after we talk.</p>
-      <p class="c-email">chase@straboinsight.com</p>
+      <p>Every engagement starts with a 30-minute call. Fill this out and we'll set it up within one business day. The call is where we confirm fit, answer your questions, and book the session. No payment until after we talk.</p>
+      <p class="c-email"><a href="mailto:chase@straboinsight.com">chase@straboinsight.com</a></p>
     </div>
     <form class="c-form" name="contact" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
       <input type="hidden" name="form-name" value="contact">
@@ -811,7 +813,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
       <div class="recaptcha-field" data-netlify-recaptcha="true"></div>
       <div>
         <button type="submit" class="btn-p">Request a Call</button>
-        <p class="f-fine">We respond within 24 hours. If the session isn't the right fit, we'll say so on the call.</p>
+        <p class="f-fine">We respond within one business day. If the session isn't the right fit, we'll say so on the call.</p>
       </div>
     </form>
   </div>
@@ -837,7 +839,7 @@ nav a:focus-visible, .f-links a:focus-visible, .f-logo:focus-visible { outline: 
         <div class="price">Free <span>/ every Friday</span></div>
         <p class="closing-line">The week's geopolitical developments for US importers, and what to watch next. The free way in.</p>
         <div class="closing-cta">
-          <a href="https://chases-newsletter-60ac53.beehiiv.com/subscribe" class="btn-s" target="_blank" rel="noopener noreferrer">Subscribe free</a>
+          <a href="https://strabosignal.beehiiv.com/subscribe" class="btn-s" target="_blank" rel="noopener noreferrer">Subscribe free</a>
           <p class="closing-fine">No cost. Unsubscribe anytime.</p>
         </div>
       </div>

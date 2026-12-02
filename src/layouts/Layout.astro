@@ -433,6 +433,16 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       padding: 0.85rem 1.5rem;
     }
 
+    .nav-cta {
+      position: relative;
+    }
+
+    .nav-cta::after {
+      content: '';
+      position: absolute;
+      inset: -7px 0;
+    }
+
     nav ul {
       display: flex;
       gap: 0;

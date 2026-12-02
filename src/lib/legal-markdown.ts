@@ -38,7 +38,6 @@ function stripAutolinks() {
       const url = node.url;
       const automatic =
         url === text ||
-        url === `mailto:${text}` ||
         url === `http://${text}` ||
         url === `https://${text}`;
       if (!automatic) return;

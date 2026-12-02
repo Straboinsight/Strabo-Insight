@@ -28,4 +28,4 @@ Sheridan, WY 82801
 
 ---
 
-Also see: [Terms of Service](/terms) · [Privacy Policy](/privacy)
+Also see: [Terms of Service](/terms) and [Privacy Policy](/privacy)

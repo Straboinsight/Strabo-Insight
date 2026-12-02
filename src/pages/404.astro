@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const body = `<p>That address does not match a page on this site.</p>
+<p><a href="/">Go to the homepage</a></p>
+<p><a href="/#contact">Book a session</a></p>`;
+---
+
+<Layout
+  title="Page not found"
+  description="That address does not match a page on straboinsight.com."
+  robots="noindex"
+  body={body}
+/>
